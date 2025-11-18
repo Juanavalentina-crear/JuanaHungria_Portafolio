@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juana Hungría - Portafolio Web</title>
+    <style>
+        /* ============================================
+           VARIABLES CSS PERSONALIZADAS
+           Aquí definimos colores y valores reutilizables
+           ============================================ */
+        :root {
+            --color-primario: #a855f7;
+            --color-secundario: #a855f7;
+            --color-acento: #c084fc;
+            --color-texto: #1f2937;
+            --color-texto-claro: #6b7280;
+            --color-fondo: #ffffff;
+            --color-fondo-alt: #f9fafb;
+            --color-borde: #e5e7eb;
+            --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --sombra-hover: 0 10px 15px rgba(0, 0, 0, 0.15);
+            --transicion: all 0.3s ease;
+            --radio-borde: 8px;
+            --espaciado: 2rem;
+        }
+
+        /* ============================================
+           ESTILOS GENERALES Y RESET
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-texto);
+            background-color: var(--color-fondo);
+        }
+
+        /* Smooth scroll para navegación suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ============================================
+           HEADER Y NAVEGACIÓN
+           ============================================ */
+        header {
+            background-color: var(--color-fondo);
+            box-shadow: var(--sombra);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transicion);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem var(--espaciado);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primario);
+        }
+
+        /* Menú de navegación */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--color-texto);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transicion);
+            position: relative;
+        }
+
+        /* Efecto hover en los enlaces */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primario);
+            transition: var(--transicion);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primario);
+        }
+
+        /* Botón hamburguesa (oculto en desktop) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--color-texto);
+            transition: var(--transicion);
+        }
+
+        /* Animación del menú hamburguesa cuando está activo */
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* ============================================
+           SECCIÓN HERO / INICIO
+           ============================================ */
+        .hero {
+            margin-top: 70px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+            color: white;
+            text-align: center;
+            padding: var(--espaciado);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: white;
+            color: var(--color-primario);
+            text-decoration: none;
+            border-radius: var(--radio-borde);
+            font-weight: bold;
+            transition: var(--transicion);
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        /* Animación de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           CONTENEDOR GENERAL PARA SECCIONES
+           ============================================ */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--espaciado);
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--color-primario);
+            position: relative;
+        }
+
+        /* Línea decorativa bajo los títulos */
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--color-primario);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* ============================================
+           SECCIÓN ACERCA DE MÍ
+           ============================================ */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 50%;
+            box-shadow: var(--sombra);
+            margin: 0 auto;
+            display: block;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--color-texto-claro);
+            font-size: 1.1rem;
+        }
+
+        /* ============================================
+           SECCIÓN HABILIDADES
+           ============================================ */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill {
+            background-color: var(--color-fondo-alt);
+            padding: 1.5rem;
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra);
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Barra de progreso */
+        .skill-bar {
+            height: 10px;
+            background-color: var(--color-borde);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+            width: 0;
+            transition: width 1.5s ease;
+            border-radius: 5px;
+        }
+
+        /* Clase que se añade cuando la barra es visible */
+        .skill-progress.animate {
+            width: var(--progress-width);
+        }
+
+        /* ============================================
+           SECCIÓN PROYECTOS
+           ============================================ */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--color-fondo-alt);
+            border-radius: var(--radio-borde);
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            color: var(--color-primario);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: var(--color-texto-claro);
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           SECCIÓN CONTACTO
+           ============================================ */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--color-fondo-alt);
+            padding: 2rem;
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-texto);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--color-borde);
+            border-radius: var(--radio-borde);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transicion);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-primario);
+        }
+
+        /* Estilos para validación */
+        input.error,
+        textarea.error {
+            border-color: #ef4444;
+        }
+
+        input.success,
+        textarea.success {
+            border-color: #10b981;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--color-primario);
+            color: white;
+            border: none;
+            border-radius: var(--radio-borde);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--color-secundario);
+            transform: translateY(-2px);
+        }
+
+        button[type="submit"]:disabled {
+            background-color: var(--color-texto-claro);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background-color: var(--color-texto);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transicion);
+        }
+
+        .social-links a:hover {
+            color: var(--color-acento);
+            transform: scale(1.2);
+        }
+
+        /* ============================================
+           BOTÓN DE PROYECTO
+           ============================================ */
+        .project-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1.5rem;
+            background-color: var(--color-primario);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radio-borde);
+            font-weight: 600;
+            transition: var(--transicion);
+        }
+
+        .project-btn:hover {
+            background-color: var(--color-secundario);
+            transform: translateY(-2px);
+            box-shadow: var(--sombra);
+        }
+
+        /* ============================================
+           INFORMACIÓN DE CONTACTO ADICIONAL
+           ============================================ */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background-color: var(--color-fondo-alt);
+            padding: 1.5rem;
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .contact-item-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item h3 {
+            color: var(--color-primario);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item p {
+            color: var(--color-texto-claro);
+        }
+
+        .contact-item a {
+            color: var(--color-texto-claro);
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+
+        .contact-item a:hover {
+            color: var(--color-primario);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN (MOBILE)
+           ============================================ */
+        @media (max-width: 768px) {
+            /* Mostrar botón hamburguesa */
+            .hamburger {
+                display: flex;
+            }
+
+            /* Ocultar menú por defecto en móvil */
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--color-fondo);
+                width: 100%;
+                padding: 2rem;
+                box-shadow: var(--sombra);
+                transition: var(--transicion);
+            }
+
+            /* Mostrar menú cuando está activo */
+            .nav-links.active {
+                left: 0;
+            }
+
+            /* Ajustes para hero */
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            /* Ajustes para sección acerca de */
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            /* Ajustes generales */
+            h2 {
+                font-size: 2rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER CON NAVEGACIÓN
+         ============================================ -->
+    <header>
+        <nav>
+            <div class="logo">Juana Hungría</div>
+            
+            <!-- Menú hamburguesa (visible solo en móvil) -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <!-- Enlaces de navegación -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#about">Acerca de mí</a></li>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#projects">Proyectos</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         SECCIÓN HERO / INICIO
+         ============================================ -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>¡Hola! Soy Juana Hungría</h1>
+            <p>Aprendiz en Desarrollo Web Full Stack, apasionada por aprender y crear soluciones digitales completas, desde el frontend hasta el backend.</p>
+            <a href="#contact" class="btn">Contáctame</a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTENIDO PRINCIPAL
+         ============================================ -->
+    <main>
+        <!-- SECCIÓN ACERCA DE MÍ -->
+        <section id="about">
+            <h2>Acerca de mí</h2>
+            <div class="about-content">
+                <img src="Images/perfil.jpg" alt="JuanaHungría_Portafolio" class="about-img">
+                <div class="about-text">
+                    <p>
+                        Soy Juana Hungría, una aprendiz de desarrollo web con una gran pasión por la tecnología 
+                        y la creación de soluciones digitales innovadoras. Actualmente estoy en un emocionante 
+                        viaje de aprendizaje en el mundo del desarrollo Full Stack, explorando tanto el frontend 
+                        como el backend para crear experiencias web completas y funcionales.
+                    </p>
+                    <p>
+                        Me encanta enfrentar nuevos desafíos y cada línea de código es una oportunidad para 
+                        aprender algo nuevo. Mi enfoque está en desarrollar habilidades sólidas en HTML, CSS, 
+                        JavaScript y otras tecnologías modernas del desarrollo web. Disfruto mucho trabajar en 
+                        proyectos creativos que combinan diseño atractivo con funcionalidad práctica.
+                    </p>
+                    <p>
+                        Mi objetivo es seguir creciendo como desarrolladora, crear proyectos cada vez más 
+                        complejos e impactantes, y eventualmente contribuir a soluciones tecnológicas que 
+                        hagan una diferencia positiva. Estoy abierta a nuevas oportunidades de aprendizaje 
+                        y colaboración que me permitan expandir mis conocimientos y habilidades.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN HABILIDADES -->
+        <section id="skills">
+            <h2>Habilidades</h2>
+            <div class="skills-container">
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>HTML5</span>
+                        <span class="skill-percentage">60%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="--progress-width: 60%"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>CSS3</span>
+                        <span class="skill-percentage">55%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="--progress-width: 55%"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>JavaScript</span>
+                        <span class="skill-percentage">45%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="--progress-width: 45%"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>React</span>
+                        <span class="skill-percentage">35%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="--progress-width: 35%"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>Node.js</span>
+                        <span class="skill-percentage">40%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="--progress-width: 40%"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>Git & GitHub</span>
+                        <span class="skill-percentage">50%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="--progress-width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PROYECTOS -->
+        <section id="projects">
+            <h2>Proyectos</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="Images/caneca3D.png" alt="JuanaHungría_Portafolio" class="project-img">
+                    <div class="project-info">
+                        <h3>Caneca 3D Automática</h3>
+                        <p>
+                            Modelo 3D interactivo de una caneca de basura automática con animación 
+                            de apertura y cierre. Implementado con Three.js y controles interactivos.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Three.js</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">3D Modeling</span>
+                        </div>
+                        <a href="https://github.com/Juanavalentina-crear/Caneca_Inteligente.git" class="project-btn" id="canecaBtn">Ver Proyecto</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="Images/portafolio.jpg" alt="JuanaHungría_Portafolio" class="project-img">
+                    <div class="project-info">
+                        <h3>Portafolio Personal</h3>
+                        <p>
+                            Sitio web personal responsive con navegación interactiva, validación 
+                            de formularios y animaciones suaves. Diseño moderno y profesional.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <a href="https://juana-hungria.github.io/JuanaHungria_Portafolio/" class="project-btn" id="canecaBtn">Ver Proyecto</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="Images/robot.jpg" alt="JuanaHungría_Portafolio" class="project-img">
+                    <div class="project-info">
+                        <h3>Robot</h3>
+                        <p>
+                            Robot funcional que realiza tareas básicas y diseño intuitivo. 
+                            Incluye movimientos de avance, retroceso, giro y detención.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS Grid</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <a href="https://github.com/Juanavalentina-crear/robot" class="project-btn" id="canecaBtn">Ver Proyecto</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contact">
+            <h2>Contacto</h2>
+            
+            <!-- Información de contacto -->
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-item-icon">📱</div>
+                    <h3>Teléfono</h3>
+                    <p><a href="tel:3005288095">300 528 8095</a></p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">📧</div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:valenhungria@gmail.com">valenhungria@gmail.com</a></p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">📸</div>
+                    <h3>Instagram</h3>
+                    <p><a href="https://instagram.com/juanahungria" target="_blank">@Juana Hungría</a></p>
+                </div>
+            </div>
+
+            <!-- Formulario de contacto -->
+            <div class="contact-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre completo *</label>
+                        <input type="text" id="name" name="name" required>
+                        <div class="error-message" id="nameError">El nombre debe tener al menos 3 caracteres</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message" id="emailError">Ingresa un correo electrónico válido</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Asunto *</label>
+                        <input type="text" id="subject" name="subject" required>
+                        <div class="error-message" id="subjectError">El asunto debe tener al menos 5 caracteres</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Mensaje *</label>
+                        <textarea id="message" name="message" required></textarea>
+                        <div class="error-message" id="messageError">El mensaje debe tener al menos 10 caracteres</div>
+                    </div>
+
+                    <button type="submit">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <p>&copy; 2025 Juana Hungría. Todos los derechos reservados.</p>
+        <div class="social-links">
+            <a href="https://github.com/juanahungria" target="_blank" aria-label="GitHub">⚡</a>
+            <a href="https://instagram.com/juanahungria" target="_blank" aria-label="Instagram">📸</a>
+            <a href="mailto:valenhungria@gmail.com" aria-label="Email">📧</a>
+            <a href="tel:3005288095" aria-label="Teléfono">📱</a>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ========================================
+        // MENÚ HAMBURGUESA RESPONSIVE
+        // ========================================
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        // Al hacer clic en el botón hamburguesa, alternamos la clase 'active'
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Cerrar el menú al hacer clic en un enlace (útil en móvil)
+        const links = document.querySelectorAll('.nav-links a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ========================================
+        // ANIMACIÓN DE BARRAS DE PROGRESO
+        // ========================================
+        
+        // Función que detecta cuando un elemento es visible en la pantalla
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // Función para animar las barras de progreso
+        function animateSkills() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            skillBars.forEach(bar => {
+                // Verificamos si la barra está visible y aún no ha sido animada
+                if (isElementInViewport(bar) && !bar.classList.contains('animate')) {
+                    bar.classList.add('animate');
+                }
+            });
+        }
+
+        // Ejecutamos la animación al hacer scroll
+        window.addEventListener('scroll', animateSkills);
+        // También la ejecutamos al cargar la página
+        window.addEventListener('load', animateSkills);
+
+        // ========================================
+        // VALIDACIÓN DE FORMULARIO EN TIEMPO REAL
+        // ========================================
+        
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+
+        // Función para validar el nombre
+        function validateName() {
+            const nameValue = nameInput.value.trim();
+            const nameError = document.getElementById('nameError');
+            
+            if (nameValue.length < 3) {
+                nameInput.classList.add('error');
+                nameInput.classList.remove('success');
+                nameError.classList.add('show');
+                return false;
+            } else {
+                nameInput.classList.remove('error');
+                nameInput.classList.add('success');
+                nameError.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Función para validar el email usando expresión regular
+        function validateEmail() {
+            const emailValue = emailInput.value.trim();
+            const emailError = document.getElementById('emailError');
+            // Expresión regular para validar formato de email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(emailValue)) {
+                emailInput.classList.add('error');
+                emailInput.classList.remove('success');
+                emailError.classList.add('show');
+                return false;
+            } else {
+                emailInput.classList.remove('error');
+                emailInput.classList.add('success');
+                emailError.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Función para validar el asunto
+        function validateSubject() {
+            const subjectValue = subjectInput.value.trim();
+            const subjectError = document.getElementById('subjectError');
+            
+            if (subjectValue.length < 5) {
+                subjectInput.classList.add('error');
+                subjectInput.classList.remove('success');
+                subjectError.classList.add('show');
+                return false;
+            } else {
+                subjectInput.classList.remove('error');
+                subjectInput.classList.add('success');
+                subjectError.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Función para validar el mensaje
+        function validateMessage() {
+            const messageValue = messageInput.value.trim();
+            const messageError = document.getElementById('messageError');
+            
+            if (messageValue.length < 10) {
+                messageInput.classList.add('error');
+                messageInput.classList.remove('success');
+                messageError.classList.add('show');
+                return false;
+            } else {
+                messageInput.classList.remove('error');
+                messageInput.classList.add('success');
+                messageError.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Event listeners para validación en tiempo real (mientras el usuario escribe)
+        nameInput.addEventListener('input', validateName);
+        emailInput.addEventListener('input', validateEmail);
+        subjectInput.addEventListener('input', validateSubject);
+        messageInput.addEventListener('input', validateMessage);
+
+        // También validamos cuando el campo pierde el foco
+        nameInput.addEventListener('blur', validateName);
+        emailInput.addEventListener('blur', validateEmail);
+        subjectInput.addEventListener('blur', validateSubject);
+        messageInput.addEventListener('blur', validateMessage);
+
+        // Manejo del envío del formulario
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevenimos el envío por defecto
+            
+            // Validamos todos los campos
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isSubjectValid = validateSubject();
+            const isMessageValid = validateMessage();
+            
+            // Si todos los campos son válidos, procesamos el formulario
+            if (isNameValid && isEmailValid && isSubjectValid && isMessageValid) {
+                // Aquí normalmente enviarías los datos a un servidor
+                // Por ahora, solo mostramos un mensaje de éxito
+                alert('¡Mensaje enviado con éxito! Gracias por contactarme.');
+                form.reset(); // Limpiamos el formulario
+                
+                // Removemos las clases de validación
+                [nameInput, emailInput, subjectInput, messageInput].forEach(input => {
+                    input.classList.remove('success', 'error');
+                });
+            } else {
+                alert('Por favor, corrige los errores en el formulario.');
+            }
+        });
+
+        // ========================================
+        // EFECTO INTERACTIVO EN CARDS DE PROYECTOS
+        // ========================================
+        
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        projectCards.forEach(card => {
+            // Añadimos un efecto de inclinación al mover el mouse
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; // Posición X del mouse dentro de la card
+                const y = e.clientY - rect.top;  // Posición Y del mouse dentro de la card
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Calculamos el ángulo de rotación basado en la posición del mouse
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            // Restauramos la posición cuando el mouse sale de la card
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // ========================================
+        // EFECTO DE SCROLL SUAVE Y HEADER FIJO
+        // ========================================
+        
+        const header = document.querySelector('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            // Agregamos una sombra más pronunciada al header cuando se hace scroll
+            if (currentScroll > 50) {
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // ========================================
+        // MENSAJE DE CONSOLA PARA DESARROLLADORES
+        // ========================================
+        console.log('%c¡Hola, desarrollador! 👋', 'color: #2563eb; font-size: 20px; font-weight: bold;');
+        console.log('%c¿Te gusta mi portafolio? ¡Contáctame!', 'color: #6b7280; font-size: 14px;');
+
+        // ========================================
+        // BOTÓN VER PROYECTO - CANECA 3D
+        // ========================================
+        const canecaBtn = document.getElementById('canecaBtn');
+        
+        if (canecaBtn) {
+            canecaBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Aquí puedes poner la URL del proyecto de la caneca 3D cuando lo tengas publicado
+                // Por ahora mostramos un mensaje
+                alert('Proyecto Caneca 3D Automática\n\nPróximamente disponible en línea.\n\nEste proyecto presenta un modelo 3D interactivo de una caneca de basura automática con controles de apertura y cierre.');
+                
+                // Cuando tengas la URL del proyecto, descomenta y usa esta línea:
+                // window.open('URL_DE_TU_PROYECTO_CANECA_3D', '_blank');
+            });
+        }
+    </script>
+</body>
+</html>
